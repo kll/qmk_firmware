@@ -1,0 +1,15 @@
+{
+    "keyboard_name": "Onekey QT2040 Trinkey",
+    "processor": "RP2040",
+    "bootloader": "rp2040",
+    "matrix_pins": {
+        "direct": [
+            ["GP12"]
+        ]
+    },
+    "rgblight": {
+        "pin": "GP27",
+        "led_count": 1,
+        "max_brightness": 100
+    }
+}
