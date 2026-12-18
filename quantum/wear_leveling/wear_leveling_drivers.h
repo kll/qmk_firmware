@@ -8,6 +8,8 @@
 #    include "wear_leveling/wear_leveling_flash_spi_config.h"
 #elif defined(WEAR_LEVELING_RP2040_FLASH)
 #    include "wear_leveling/wear_leveling_rp2040_flash_config.h"
+#elif defined(WEAR_LEVELING_SAM4S_FLASH)
+#    include "wear_leveling/wear_leveling_sam4s_flash_config.h"
 #elif defined(WEAR_LEVELING_LEGACY)
 #    include "wear_leveling/wear_leveling_legacy_config.h"
 #endif

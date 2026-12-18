@@ -1,6 +1,7 @@
-EEPROM_DRIVER = transient
+EEPROM_DRIVER = wear_leveling
+WEAR_LEVELING_DRIVER = sam4s_flash
 CUSTOM_MATRIX = lite
-SRC += matrix.c
+SRC += matrix.c rgb_driver.c
 
 # Preserve the Kiibohd loader by default.
 ifeq ($(strip $(KIRA_STANDALONE)),yes)
