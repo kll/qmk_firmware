@@ -23,6 +23,13 @@ void matrix_init_custom(void) {
 }
 
 bool matrix_scan_custom(matrix_row_t current_matrix[]) {
+    // Older Kiibohd loaders lock WDT_MR with a one-second watchdog.
+    // Feed it only for non-windowed operation. QMK also scans during suspend.
+    const uint32_t mode = WDT->WDT_MR;
+    if (!(mode & WDT_MR_WDDIS) && ((mode & WDT_MR_WDD_Msk) >> WDT_MR_WDD_Pos) >= (mode & WDT_MR_WDV_Msk)) {
+        WDT->WDT_CR = WDT_CR_KEY_PASSWD | WDT_CR_WDRSTT;
+    }
+
     matrix_row_t next[MATRIX_ROWS] = {0};
     for (uint8_t col = 0; col < MATRIX_COLS; col++) {
         // Drain residual charge while all strobes are low, then release rows.
