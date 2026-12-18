@@ -16,6 +16,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #include "quantum.h"
+#include <ch.h>
+#include <hal.h>
 
 #ifdef RGB_MATRIX_ENABLE
 #    include "is31fl3733-dual.h"
@@ -150,3 +152,51 @@ const is31fl3733_led_t PROGMEM g_is31fl3733_leds[IS31FL3733_LED_COUNT] = {
     { 1, SW11_CS7,  SW10_CS7,  SW12_CS7  }
 };
 #endif
+
+// Dual USB-C port mux (TI TS3USB30E U3):
+//   A4 LOW  -> J1 (left USB-C port)
+//   A4 HIGH -> J2 (right USB-C port)
+// If USB has not enumerated after the initial delay, toggle A4 so the host
+// connected to the other port sees D+ pull-up and enumerates cleanly.
+#define USB_MUX_SELECT_PIN A4
+#define USB_MUX_SWAP_INTERVAL_MS 1000
+#define USB_MUX_SWAP_MAX_INTERVAL_MS 2000
+
+static virtual_timer_t usb_mux_timer;
+static uint8_t         usb_mux_attempts = 0;
+
+static void usb_mux_swap_cb(struct ch_virtual_timer *vtp, void *arg) {
+    (void)arg;
+    chSysLockFromISR();
+
+    usbstate_t state = USBD1.state;
+    if (state == USB_ACTIVE || state == USB_SUSPENDED) {
+        chSysUnlockFromISR();
+        return;
+    }
+
+    if (state == USB_READY) {
+        gpio_toggle_pin(USB_MUX_SELECT_PIN);
+        if (usb_mux_attempts < 4) {
+            usb_mux_attempts++;
+        }
+    }
+
+    uint32_t next_ms = USB_MUX_SWAP_INTERVAL_MS + (usb_mux_attempts * 250U);
+    if (next_ms > USB_MUX_SWAP_MAX_INTERVAL_MS) {
+        next_ms = USB_MUX_SWAP_MAX_INTERVAL_MS;
+    }
+    chVTSetI(vtp, TIME_MS2I(next_ms), usb_mux_swap_cb, NULL);
+
+    chSysUnlockFromISR();
+}
+
+void keyboard_pre_init_kb(void) {
+    gpio_set_pin_output(USB_MUX_SELECT_PIN);
+    gpio_write_pin_low(USB_MUX_SELECT_PIN);
+
+    chVTObjectInit(&usb_mux_timer);
+    chVTSet(&usb_mux_timer, TIME_MS2I(USB_MUX_SWAP_INTERVAL_MS), usb_mux_swap_cb, NULL);
+
+    keyboard_pre_init_user();
+}
