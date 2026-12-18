@@ -73,6 +73,8 @@
                 "MKL26Z64",
                 "MK20DX128",
                 "MK20DX256",
+                "ATSAM4S8B",
+                "ATSAM4S8C",
                 "MK64FX512",
                 "MK66FX1M0",
                 "RP2040",

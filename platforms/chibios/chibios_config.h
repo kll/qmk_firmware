@@ -175,6 +175,10 @@
 #    endif
 #endif
 
+#if defined(QMK_MCU_SERIES_SAM4S)
+#    define CPU_CLOCK SAM_CPU_FREQ
+#endif
+
 #if defined(MCU_MIMXRT1062)
 #    include "clock_config.h"
 #    define CPU_CLOCK BOARD_BOOTCLOCKRUN_CORE_CLOCK

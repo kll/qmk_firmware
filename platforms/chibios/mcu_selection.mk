@@ -911,3 +911,20 @@ ifneq ($(findstring GD32VF103, $(MCU)),)
 
   USE_FPU ?= no
 endif
+
+ifneq ($(filter ATSAM4S8B ATSAM4S8C,$(MCU)),)
+  ifeq ($(strip $(MCU)),ATSAM4S8B)
+    OPT_DEFS += -D__SAM4S8B__
+  else
+    OPT_DEFS += -D__SAM4S8C__
+  endif
+  override MCU = cortex-m4
+  USE_CHIBIOS_CONTRIB = yes
+  USE_FPU ?= no
+  ARMV = 7
+  MCU_FAMILY = SAM
+  MCU_SERIES = SAM4S
+  MCU_LDSCRIPT ?= SAM4S8
+  MCU_STARTUP ?= sam4s
+  BOARD ?= GENERIC_SAM4S
+endif
