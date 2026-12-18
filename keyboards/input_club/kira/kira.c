@@ -7,7 +7,7 @@ void keyboard_pre_init_kb(void) {
         GPBR->SYS_GPBR[i] = 0;
     }
 #endif
-    // Hold the lighting controllers in shutdown/reset and turn off the debug LED.
+    // Assert SDB shutdown, leave IICRST inactive, and turn off the debug LED.
     gpio_write_pin_low(A15);
     gpio_write_pin_low(A17);
     gpio_write_pin_low(B0);

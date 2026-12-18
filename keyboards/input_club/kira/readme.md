@@ -10,7 +10,7 @@ Build the default application for an existing Kiibohd loader with
 
     qmk compile -kb input_club/kira -km default
 
-The application starts at 0x00404000 and has a 464 KiB limit. Hold Escape during reset for Bootmagic. The offset build writes the Kiibohd backup-register marker before resetting into the loader. A signed loader also requires its normal signing and packaging process.
+The application starts at 0x00404000 and has a 464 KiB limit. Hold Escape at power-on for Bootmagic. The legacy Kiibohd loader enters DFU directly when the recessed reset switch asserts NRST. The offset build writes the Kiibohd backup-register marker before resetting into the loader. A signed loader also requires its normal signing and packaging process.
 
 Build a standalone SWD image with
 

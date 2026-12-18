@@ -11,6 +11,9 @@ void matrix_init_custom(void) {
         gpio_set_pin_output(cols[col]);
     }
     for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
+        if (PAL_PORT(rows[row]) != PIOA) {
+            osalSysHalt("Kira sense pins must be on PIOA");
+        }
         gpio_set_pin_input_low(rows[row]);
         sense_mask |= 1U << PAL_PAD(rows[row]);
     }
