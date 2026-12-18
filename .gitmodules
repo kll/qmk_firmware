@@ -5,7 +5,7 @@
 [submodule "lib/chibios-contrib"]
 	path = lib/chibios-contrib
 	url = https://github.com/kll/ChibiOS-Contrib.git
-	branch = master
+	branch = atsam4s-hal
 [submodule "lib/googletest"]
 	path = lib/googletest
 	url = https://github.com/qmk/googletest
